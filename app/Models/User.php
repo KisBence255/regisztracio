@@ -10,6 +10,9 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
+    protected $primaryKey = 'username';
+    protected $increment = false;
+    protected $keyType = 'string';
     use HasFactory, Notifiable;
 
     /**
