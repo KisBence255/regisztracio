@@ -1,0 +1,448 @@
+/* --- 1. GLOBÁLIS VÁLTOZÓK --- */
+:root {
+    --primary-color: #00b4d8;
+    --secondary-color: #90e0ef;
+    --accent-color: #0077b6;
+    --success-color: #48cae4;
+    --bg-gradient: linear-gradient(135deg, #caf0f8 0%, #90e0ef 100%);
+    --glass-bg: rgba(255, 255, 255, 0.95); /* Átlátszó fehér */
+    --text-color: #333;
+    --error-color: #e63946;
+}
+
+/* --- 2. ALAP BEÁLLÍTÁSOK --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+
+    /* Háttérkép */
+    background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Így nem mozog a háttér görgetésnél */
+    background-blend-mode: overlay;
+    background-color: rgba(144, 224, 239, 0.4); /* Színezett overlay */
+
+    min-height: 100vh; /* Fontos: engedi görgetni az oldalt */
+}
+
+/* --- 3. FŐ KERET (A fehér/üveges doboz) --- */
+.hatter {
+    background-color: var(--glass-bg);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    margin: 40px auto; /* Középre igazítás fentről-lentről */
+
+    /* Reszponzív szélesség */
+    width: 90%;
+    max-width: 900px; /* Nagy képernyőn ne legyen túl széles */
+
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Animáció */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    text-align: center;
+    color: var(--accent-color);
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- 4. INPUTOK ÉS FORM ELEMEK --- */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #444;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e1e5ea;
+    border-radius: 8px;
+    box-sizing: border-box; /* Fontos, hogy ne lógjon ki */
+    font-size: 1em;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(0, 180, 216, 0.3);
+}
+
+/* Jelszó mező ikon helye */
+input[type="password"] {
+    padding-right: 45px;
+}
+
+/* --- 5. GOMBOK --- */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 119, 182, 0.4);
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Hibaüzenet */
+.error-msg {
+    color: var(--error-color);
+    font-size: 0.85em;
+    margin-top: 5px;
+    font-weight: 600;
+    display: none;
+}
+
+/* --- 7. EGYÉB ELEMEK --- */
+
+/* Verifikációs kód input stílusa */
+#verify-code {
+    font-size: 1.5em;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: var(--accent-color);
+}
+
+/* Profilkép feltöltő */
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); /* Szép átmenet */
+    border: 3px solid var(--primary-color);
+    margin: 0 auto 10px auto;
+
+    /* Ez igazítja középre a betűt: */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Betű stílusa */
+    font-size: 40px;
+    font-weight: bold;
+    color: #0077b6; /* Kék betűszín */
+    text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Maga a szem ikon stílusa */
+.toggle-password {
+    position: absolute; /* Abszolút pozíció a form-group-hoz képest */
+    right: 15px;        /* Jobb szélétől 15px */
+    top: 38px;          /* Tetejétől 38px (ezzel igazítjuk a mező közepére, a label alá) */
+    cursor: pointer;    /* Kéz ikon, ha ráviszed az egeret */
+    font-size: 1.2em;   /* Méret */
+    z-index: 10;        /* Legyen az input felett */
+    user-select: none;  /* Ne lehessen kijelölni szövegként */
+    background: none;   /* Ne legyen háttérszíne */
+    border: none;       /* Ne legyen kerete */
+}
+
+/* Érdeklődési körök stílusa (hogy kattinthatónak tűnjön) */
+.interest-tag {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #f1f1f1;
+    border-radius: 20px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+/* Ha rákattintasz (JS adja hozzá ezt a class-t) */
+.interest-tag.selected {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Checkbox elrendezés */
+.d-flex {
+    display: flex;
+    align-items: center;
+}
+
+.form-group input[type="checkbox"] {
+    width: auto; /* Hogy ne legyen 100% széles mint a többi input */
+    margin-bottom: 0;
+}
+
+/* Link stílus az ÁSZF-hez */
+.form-group a:hover {
+    text-decoration: underline !important;
+}
+
+/* Mobil nézet optimalizálás */
+@media (max-width: 768px) {
+    .hatter {
+        width: 95%;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+
+    .toggle-password {
+        top: 40px;
+    }
+}
+
+/* --- 8. NAVBAR ÉS KIJELENTKEZÉS GOMB KIEGÉSZÍTÉS --- */
+/* Ez felülírja a globális gomb stílusokat, hogy a Kijelentkezés gomb tökéletes linknek tűnjön */
+.logout-btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-transform: none;
+    font-weight: normal;
+    letter-spacing: normal;
+    color: rgba(0, 0, 0, 0.55); /* Bootstrap alapértelmezett navbar link szín */
+    margin: 0;
+}
+
+.logout-btn:hover {
+    background: transparent !important;
+    transform: none; /* Kikapcsoljuk az ugrálást */
+    box-shadow: none !important;
+    color: rgba(0, 0, 0, 0.7); /* Bootstrap hover szín */
+}
+.interest-tag {
+        display: inline-block;
+        padding: 6px 12px;
+        margin: 4px;
+        border: 1px solid #ced4da;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        background-color: #f8f9fa;
+        color: #333;
+        user-select: none;
+    }
+
+    /* Ez a class adja a kék színt, ha ki van választva */
+    .interest-tag.selected {
+        background-color: #0d6efd; /* Laravel/Bootstrap alap kék */
+        color: #fff;
+        border-color: #0d6efd;
+    }
+
+/* Rugalmas és feszes Profil Kapszula */
+.nav-profile-card {
+    display: flex !important;
+    align-items: center;
+    /* Bal oldali padding 12px, jobb oldali (kép mellett) csak 3px a szép ív miatt */
+    padding: 3px 3px 3px 12px !important;
+    background-color: #f1f3f5;
+    border-radius: 50px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    gap: 8px; /* Ez határozza meg a név és a kép közti pontos távolságot */
+
+    /* Ez akadályozza meg a széthúzást */
+    width: auto !important;
+    min-width: 0;
+    display: inline-flex !important;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Név stílusa - csak annyi helyet foglal, amennyi a betű */
+.nav-profile-name {
+    color: #343a40;
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    display: inline-block;
+    /* Ha nagyon hosszú a név, itt vágjuk le, de alapból nem feszíti szét */
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1;
+}
+
+/* Kép fixen tartása */
+.nav-profile-img-wrapper {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0; /* Megakadályozza, hogy összenyomódjon a kép */
+    display: flex;
+}
+
+.nav-profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1.5px solid white;
+}
+
+/* Hover effekt */
+.nav-profile-card:hover {
+    background-color: #ffffff;
+    border-color: #0d6efd;
+    box-shadow: 0 3px 8px rgba(13, 110, 253, 0.15);
+}
+
+/* Navbar igazítás */
+.navbar-nav {
+    align-items: center; /* Hogy a Logout és a kártya egy vonalban legyen */
+}
+
+/* Reszponzív törés 768px-nél */
+@media (max-width: 767px) {
+    .nav-profile-card {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+    .border-start-md {
+        border-left: none !important;
+        border-top: 1px solid #dee2e6;
+        width: 100%;
+        padding-top: 10px;
+        margin-top: 5px;
+        justify-content: center; /* Mobilon középre rakja */
+    }
+}
+/* --- KÖZÖS NAVIGÁCIÓS KAPSZULA STÍLUS --- */
+.nav-custom-pill, .nav-profile-card {
+    display: inline-flex !important;
+    align-items: center;
+    background-color: #f1f3f5;
+    border-radius: 50px;
+    text-decoration: none !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(0,0,0,0.05);
+    color: #343a40 !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    height: 38px; /* Fix magasság, hogy minden egy vonalban legyen */
+    padding: 0 15px; /* Alap padding a szöveges gomboknak */
+    white-space: nowrap;
+    width: fit-content;
+}
+
+/* Speciális padding a profil kártyának (mivel ott kép is van) */
+.nav-profile-card {
+    padding: 0 3px 0 12px !important;
+    gap: 8px;
+}
+
+/* Kijelentkezés gomb reset (hogy ne gombnak, hanem kapszulának nézzen ki) */
+.logout-pill-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    color: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    display: flex;
+    align-items: center;
+}
+
+/* HOVER EFFEKT - Egységes minden elemre */
+.nav-custom-pill:hover, .nav-profile-card:hover {
+    background-color: #ffffff !important;
+    border-color: #0d6efd !important;
+    box-shadow: 0 3px 10px rgba(13, 110, 253, 0.15);
+    transform: translateY(-1px);
+    color: #0d6efd !important;
+}
+
+/* Név levágása a profil kártyán belül */
+.nav-profile-name {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Profil kép a kapszulában */
+.nav-profile-img-wrapper {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.nav-profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1.5px solid white;
+}
+
+/* Navbar elemek közötti távolság */
+.navbar-nav {
+    gap: 10px;
+}
+
+/* Reszponzív igazítások */
+@media (max-width: 991px) {
+    .navbar-nav {
+        padding-top: 15px;
+        gap: 12px;
+    }
+
+    .border-start-md {
+        border-left: none !important;
+        border-top: 1px solid #dee2e6;
+        padding-top: 12px;
+        margin-top: 5px;
+    }
+}
